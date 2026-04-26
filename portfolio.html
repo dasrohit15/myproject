@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rohit</title>
+
+    <style>
+        *{
+          margin:0;
+          padding:0;
+          box-sizing:border-box;
+          font-family: 'Segoe UI', sans-serif;
+        }
+
+        body{
+          background:red;
+      }
+
+        body{
+          background:#0a0f1c;
+          color:#fff;
+        }
+        body::before{
+          content:"";
+          position:fixed;
+          width:100%;
+          height:100%;
+          background-image:
+            linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px);
+          background-size:40px 40px;
+          z-index:-1;
+        }
+        .hero{
+          height:100vh;
+          display:flex;
+          align-items:center;
+          padding:0 8%;
+        }
+        .hero-content{
+          max-width:700px;
+        }
+        .tag{
+          display:inline-block;
+          padding:8px 16px;
+          border:1px solid #00f7ff;
+          border-radius:20px;
+          color:#00f7ff;
+          margin-bottom:20px;
+          font-size:14px;
+        }
+        .hero h1{
+          font-size:4rem;
+          line-height:1.2;
+        }
+        .hero h1 span{
+          color:#00f7ff;
+          text-shadow:0 0 20px #00f7ff;
+        }
+        .sub{
+          margin:20px 0;
+          color:#aaa;
+          font-size:1.2rem;
+        }
+        .buttons{
+          margin-top:30px;
+        }
+        .btn{
+          display:inline-block;
+          padding:12px 25px;
+          margin-right:15px;
+          border-radius:30px;
+          text-decoration:none;
+          font-weight:500;
+          transition:0.3s;
+        }
+        .primary{
+          background:#00f7ff;
+          color:#000;
+        }
+        .primary:hover{
+          box-shadow:0 0 20px #00f7ff;
+        }
+        .secondary{
+          border:1px solid #00f7ff;
+          color:#00f7ff;
+        }
+        .secondary:hover{
+          background:#00f7ff;
+          color:#000;
+        }
+        .social{
+          margin-top:40px;
+        }
+        .social a{
+          margin-right:15px;
+          color:#aaa;
+          font-size:20px;
+          text-decoration:none;
+          transition:0.3s;
+        }
+        .social a:hover{
+          color:#00f7ff;
+        }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+       
+      <div class="hero-content">
+           
+        <div class="tag">● B.Tech CSE @ USICT Delhi</div>
+
+           
+        <h1>      Hi, I'm <span> Rohit </span>    </h1>
+
+           
+        <h3 id="typing"></h3>
+
+           
+        <p class="sub">
+                Building intelligent systems. One model at a time.    
+        </p>
+
+           
+        <div class="buttons">
+                <a href="#" class="btn primary">View My Work</a>      
+          <a href="#contact" class="btn secondary">Get in Touch</a>    
+        </div>
+
+           
+        <div class="social">
+                <a href="https://github.com/Himanshu530-collab">GitHub</a>      
+          <a href="https://www.linkedin.com/in/himanshu-himanshu-181468301/"
+            >LinkedIn</a
+          >
+                <a href="mailto:krishankumarmittal1981@gmail.com">Email</a>    
+        </div>
+         
+      </div>
+    </section>
+
+    <script>
+      const words = [
+        "AI/ML Engineer",
+        "Full Stack Developer",
+        "Problem Solver",
+      ];
+      let i = 0,
+        j = 0,
+        current = "",
+        isDeleting = false;
+
+      function type() {
+        current = words[i];
+        let el = document.getElementById("typing");
+
+        if (!isDeleting) {
+          el.textContent = current.substring(0, j++);
+          if (j > current.length) {
+            isDeleting = true;
+            setTimeout(type, 1000);
+            return;
+          }
+        } else {
+          el.textContent = current.substring(0, j--);
+          if (j == 0) {
+            isDeleting = false;
+            i = (i + 1) % words.length;
+          }
+        }
+        setTimeout(type, 100);
+      }
+      type();
+    </script>
+  </body>
+</html>
